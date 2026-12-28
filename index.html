@@ -26,7 +26,286 @@
       <h3>Nilar Mobile Check Portal</h3>
       <p class="note">ဤစာမျက်နှာသည် နီလာ mobile ၏ shortcut portal ဖြစ်ပြီး တရားဝင် ဌာန app မဟုတ်ပါ။</p>
       <a class="btn" href="tel:09786777473">ဖုန်းဆက်ရန် (09786777473)</a>
-    </div><a href="https://ceir.gov.mm/" rel="noopener noreferrer" class="btn" style="margin-top: 10px; background: #0f766e; color: #fff; text-align: center;">
+    </div><div class="card" id="ceir-test-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+    <strong>CEIR Test</strong>
+    <a href="https://ceir.gov.mm/" rel="noopener noreferrer" style="font-size:13px;text-decoration:none;color:#1d4ed8;font-weight:600;">ceir.gov.mm </a>
+  </div>
+
+  <button type="button" id="toggleCeirTestBtn" class="btn"
+    style="width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-weight:600;cursor:pointer;">
+    CEIR Test (မော်ဒယ်နှင့် ဈေးနှုန်းကြည့်ရန်)
+  </button>
+
+  <div id="ceir-tax-section" style="display:none;margin-top:12px;">
+    <input id="modelSearch" type="text" placeholder="Search a model..."
+      style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;margin-bottom:10px;font-size:14px;" />
+
+    <div id="brandTabs" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;">
+      <button type="button" data-brand="All" class="brand-btn" style="padding:6px 12px;border-radius:999px;border:0;background:#1d4ed8;color:#fff;cursor:pointer;white-space:nowrap;">All</button>
+      <button type="button" data-brand="iPhone" class="brand-btn" style="padding:6px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;cursor:pointer;white-space:nowrap;">iPhone</button>
+      <button type="button" data-brand="TECNO" class="brand-btn" style="padding:6px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;cursor:pointer;white-space:nowrap;">TECNO</button>
+      <button type="button" data-brand="OPPO" class="brand-btn" style="padding:6px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;cursor:pointer;white-space:nowrap;">OPPO</button>
+      <button type="button" data-brand="Vivo" class="brand-btn" style="padding:6px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;cursor:pointer;white-space:nowrap;">Vivo</button>
+      <button type="button" data-brand="Redmi" class="brand-btn" style="padding:6px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;cursor:pointer;white-space:nowrap;">Redmi</button>
+      <button type="button" data-brand="Honor & Huawei" class="brand-btn" style="padding:6px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;cursor:pointer;white-space:nowrap;">Honor &amp; Huawei</button>
+    </div>
+
+    <div id="taxList" style="display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+</div>
+
+<script>
+  const ceirModels = [
+    // iPhone
+    { brand: "iPhone", model: "iPhone XR", price: "222,815 MMK" },
+    { brand: "iPhone", model: "iPhone 11", price: "345,697 MMK" },
+    { brand: "iPhone", model: "iPhone 12", price: "212,452 MMK" },
+    { brand: "iPhone", model: "iPhone 12 Pro", price: "574,434 MMK" },
+    { brand: "iPhone", model: "iPhone 12 Pro Max", price: "276,113 MMK" },
+    { brand: "iPhone", model: "iPhone 13", price: "302,762 MMK" },
+    { brand: "iPhone", model: "iPhone 13 Pro Max", price: "222,815 MMK" },
+    { brand: "iPhone", model: "iPhone 14", price: "392,333 MMK" },
+    { brand: "iPhone", model: "iPhone 14 Plus", price: "309,704 MMK" },
+    { brand: "iPhone", model: "iPhone 14 Pro", price: "815,015 MMK" },
+    { brand: "iPhone", model: "iPhone 14 Pro Max", price: "288,698 MMK" },
+    { brand: "iPhone", model: "iPhone 15", price: "583,317 MMK" },
+    { brand: "iPhone", model: "iPhone 15 Plus", price: "871,274 MMK" },
+    { brand: "iPhone", model: "iPhone 15 Pro", price: "764,678 MMK" },
+
+    // TECNO
+    { brand: "TECNO", model: "Spark Go 2021", price: "52,500 MMK" },
+    { brand: "TECNO", model: "Spark Go 2022", price: "56,800 MMK" },
+    { brand: "TECNO", model: "Spark Go 2023", price: "61,200 MMK" },
+    { brand: "TECNO", model: "Spark Go 2024", price: "65,485 MMK" },
+    { brand: "TECNO", model: "Spark Go 2025", price: "72,260 MMK" },
+    { brand: "TECNO", model: "Spark Go 1", price: "75,450 MMK" },
+    { brand: "TECNO", model: "Spark Go 2", price: "78,900 MMK" },
+    { brand: "TECNO", model: "Spark Go 3", price: "82,350 MMK" },
+    { brand: "TECNO", model: "Spark 5", price: "58,400 MMK" },
+    { brand: "TECNO", model: "Spark 6", price: "64,500 MMK" },
+    { brand: "TECNO", model: "Spark 6 Go", price: "55,000 MMK" },
+    { brand: "TECNO", model: "Spark 7", price: "68,200 MMK" },
+    { brand: "TECNO", model: "Spark 7 Pro", price: "78,500 MMK" },
+    { brand: "TECNO", model: "Spark 8", price: "74,000 MMK" },
+    { brand: "TECNO", model: "Spark 8C", price: "71,500 MMK" },
+    { brand: "TECNO", model: "Spark 8P", price: "82,400 MMK" },
+    { brand: "TECNO", model: "Spark 9", price: "79,500 MMK" },
+    { brand: "TECNO", model: "Spark 9 Pro", price: "88,600 MMK" },
+    { brand: "TECNO", model: "Spark 10", price: "85,250 MMK" },
+    { brand: "TECNO", model: "Spark 10 Pro", price: "115,450 MMK" },
+    { brand: "TECNO", model: "Spark 20", price: "118,500 MMK" },
+    { brand: "TECNO", model: "Spark 20C", price: "102,400 MMK" },
+    { brand: "TECNO", model: "Spark 20 Pro", price: "135,500 MMK" },
+    { brand: "TECNO", model: "Spark 20 Pro+", price: "158,200 MMK" },
+    { brand: "TECNO", model: "Spark 30", price: "142,500 MMK" },
+    { brand: "TECNO", model: "Spark 30 Pro", price: "172,400 MMK" },
+    { brand: "TECNO", model: "Spark 40C", price: "126,800 MMK" },
+    { brand: "TECNO", model: "Spark 40 Pro", price: "185,500 MMK" },
+    { brand: "TECNO", model: "Spark 40 Pro+", price: "215,600 MMK" },
+    { brand: "TECNO", model: "Spark Slim", price: "165,000 MMK" },
+    { brand: "TECNO", model: "POP 4", price: "42,500 MMK" },
+    { brand: "TECNO", model: "POP 5", price: "46,800 MMK" },
+    { brand: "TECNO", model: "POP 5 LTE", price: "49,500 MMK" },
+    { brand: "TECNO", model: "POP 6", price: "54,200 MMK" },
+    { brand: "TECNO", model: "Camon 18 Premier", price: "158,400 MMK" },
+    { brand: "TECNO", model: "Camon 19", price: "128,200 MMK" },
+    { brand: "TECNO", model: "Camon 19 Neo", price: "122,500 MMK" },
+    { brand: "TECNO", model: "Camon 19 Pro", price: "148,600 MMK" },
+    { brand: "TECNO", model: "Camon 20", price: "158,000 MMK" },
+    { brand: "TECNO", model: "Camon 20 Pro", price: "188,400 MMK" },
+    { brand: "TECNO", model: "Camon 20 Premier", price: "265,500 MMK" },
+    { brand: "TECNO", model: "Camon 30", price: "192,500 MMK" },
+    { brand: "TECNO", model: "Camon 40", price: "215,800 MMK" },
+    { brand: "TECNO", model: "Camon 40 Pro", price: "285,400 MMK" },
+    { brand: "TECNO", model: "Phantom X", price: "245,000 MMK" },
+    { brand: "TECNO", model: "Phantom X2 Pro", price: "398,500 MMK" },
+    { brand: "TECNO", model: "Phantom V Fold", price: "524,000 MMK" },
+    { brand: "TECNO", model: "Phantom V Flip 2", price: "412,500 MMK" },
+    { brand: "TECNO", model: "POVA 4 Pro", price: "142,000 MMK" },
+    { brand: "TECNO", model: "POVA 5", price: "145,250 MMK" },
+    { brand: "TECNO", model: "POVA 5 Pro", price: "172,500 MMK" },
+    { brand: "TECNO", model: "POVA 6", price: "182,400 MMK" },
+    { brand: "TECNO", model: "POVA 6 Pro 5G", price: "218,600 MMK" },
+    { brand: "TECNO", model: "POVA 6 Neo", price: "155,500 MMK" },
+    { brand: "TECNO", model: "POVA 7", price: "210,400 MMK" },
+    { brand: "TECNO", model: "POVA 7 Ultra", price: "258,200 MMK" },
+    { brand: "TECNO", model: "POVA 8", price: "225,600 MMK" },
+    { brand: "TECNO", model: "POVA 8 Pro 5G", price: "272,500 MMK" },
+    { brand: "TECNO", model: "POVA Neo", price: "86,500 MMK" },
+    { brand: "TECNO", model: "POVA Neo 2", price: "96,400 MMK" },
+    { brand: "TECNO", model: "POVA Neo 3", price: "115,000 MMK" },
+    { brand: "TECNO", model: "POVA Slim", price: "205,400 MMK" },
+
+    // OPPO
+    { brand: "OPPO", model: "Oppo Reno 11", price: "259,088 MMK" },
+    { brand: "OPPO", model: "Oppo Reno 10", price: "259,088 MMK" },
+    { brand: "OPPO", model: "Oppo Reno 9", price: "259,088 MMK" },
+    { brand: "OPPO", model: "Oppo A2 Pro", price: "185,063 MMK" },
+    { brand: "OPPO", model: "Oppo A58", price: "851,288 MMK" },
+    { brand: "OPPO", model: "Oppo A57", price: "173,959 MMK" },
+    { brand: "OPPO", model: "Oppo A36", price: "185,063 MMK" },
+    { brand: "OPPO", model: "Oppo A35", price: "136,946 MMK" },
+    { brand: "OPPO", model: "Oppo A32", price: "129,544 MMK" },
+    { brand: "OPPO", model: "Oppo A53", price: "166,556 MMK" },
+    { brand: "OPPO", model: "Oppo A5X", price: "95,492 MMK" },
+    { brand: "OPPO", model: "Oppo A3X", price: "122,141 MMK" },
+    { brand: "OPPO", model: "Oppo A2X", price: "111,038 MMK" },
+    { brand: "OPPO", model: "Oppo A11", price: "177,660 MMK" },
+    { brand: "OPPO", model: "Oppo A8", price: "125,843 MMK" },
+    { brand: "OPPO", model: "Oppo A3", price: "185,063 MMK" },
+    { brand: "OPPO", model: "Oppo A6I", price: "155,453 MMK" },
+    { brand: "OPPO", model: "Oppo A6C", price: "122,141 MMK" },
+    { brand: "OPPO", model: "Oppo A6K", price: "217,173 MMK" },
+
+    // Vivo
+    { brand: "Vivo", model: "Vivo V50 Lite", price: "228,737 MMK" },
+    { brand: "Vivo", model: "Vivo V40", price: "256,127 MMK" },
+    { brand: "Vivo", model: "Vivo Y500", price: "191,725 MMK" },
+    { brand: "Vivo", model: "Vivo Y200", price: "179,881 MMK" },
+    { brand: "Vivo", model: "Vivo Y200T 5G", price: "105,856 MMK" },
+    { brand: "Vivo", model: "Vivo Y78 Plus", price: "147,310 MMK" },
+    { brand: "Vivo", model: "Vivo Y76S", price: "166,005 MMK" },
+    { brand: "Vivo", model: "Vivo Y37", price: "188,024 MMK" },
+    { brand: "Vivo", model: "Vivo Y35", price: "188,024 MMK" },
+    { brand: "Vivo", model: "Vivo Y36", price: "96,233 MMK" },
+    { brand: "Vivo", model: "Vivo Y33s", price: "116,960 MMK" },
+    { brand: "Vivo", model: "Vivo Y15S", price: "102,155 MMK" },
+    { brand: "Vivo", model: "Vivo Y10T", price: "102,155 MMK" },
+    { brand: "Vivo", model: "Vivo Y31", price: "81,428 MMK" },
+    { brand: "Vivo", model: "Vivo Y3S", price: "81,428 MMK" },
+    { brand: "Vivo", model: "Vivo S18", price: "220,595 MMK" },
+    { brand: "Vivo", model: "Vivo S17", price: "256,880 MMK" },
+
+    // Redmi
+    { brand: "Redmi", model: "Redmi K90", price: "333,113 MMK" },
+    { brand: "Redmi", model: "Redmi K80 Ultra", price: "303,503 MMK" },
+    { brand: "Redmi", model: "Redmi K80 Pro", price: "381,229 MMK" },
+    { brand: "Redmi", model: "Redmi K80", price: "255,386 MMK" },
+    { brand: "Redmi", model: "Redmi K70 Ultra", price: "266,490 MMK" },
+    { brand: "Redmi", model: "Redmi K70 Pro", price: "222,075 MMK" },
+    { brand: "Redmi", model: "Redmi K60 Ultra", price: "266,490 MMK" },
+    { brand: "Redmi", model: "Redmi K50", price: "277,594 MMK" },
+    { brand: "Redmi", model: "Redmi K40S", price: "347,918 MMK" },
+    { brand: "Redmi", model: "Redmi K30 Ultra", price: "284,996 MMK" },
+    { brand: "Redmi", model: "Redmi K30 5G", price: "210,971 MMK" },
+    { brand: "Redmi", model: "Redmi K30 4G", price: "170,258 MMK" },
+    { brand: "Redmi", model: "Redmi K30", price: "170,258 MMK" },
+    { brand: "Redmi", model: "Redmi Turbo 5 Max", price: "310,905 MMK" },
+    { brand: "Redmi", model: "Redmi Turbo 5", price: "236,880 MMK" },
+    { brand: "Redmi", model: "Redmi Turbo 4 Pro", price: "259,088 MMK" },
+    { brand: "Redmi", model: "Redmi Turbo 4", price: "207,270 MMK" },
+    { brand: "Redmi", model: "Redmi Turbo 3", price: "207,270 MMK" },
+    { brand: "Redmi", model: "Redmi Note 15 Pro Plus", price: "244,283 MMK" },
+    { brand: "Redmi", model: "Redmi Note 15 Pro", price: "207,270 MMK" },
+    { brand: "Redmi", model: "Redmi Note 15", price: "155,453 MMK" },
+    { brand: "Redmi", model: "Redmi Note 14 Pro Plus", price: "199,868 MMK" },
+    { brand: "Redmi", model: "Redmi Note 14 Pro", price: "169,668 MMK" },
+    { brand: "Redmi", model: "Redmi Note 14", price: "125,843 MMK" },
+    { brand: "Redmi", model: "Redmi Note 13 Pro Plus", price: "192,465 MMK" },
+    { brand: "Redmi", model: "Redmi Note 13 Pro (row 1)", price: "135,466 MMK" },
+    { brand: "Redmi", model: "Redmi Note 13 Pro (row 2)", price: "135,000 MMK" },
+    { brand: "Redmi", model: "Redmi Note 13 5G", price: "214,673 MMK" },
+    { brand: "Redmi", model: "Redmi Note 13", price: "211,600 MMK" },
+    { brand: "Redmi", model: "Redmi Note 13R", price: "111,038 MMK" },
+    { brand: "Redmi", model: "Redmi Note 12T Pro", price: "166,556 MMK" },
+    { brand: "Redmi", model: "Redmi Note 12 Turbo", price: "214,673 MMK" },
+    { brand: "Redmi", model: "Redmi Note 12 Pro", price: "222,075 MMK" },
+    { brand: "Redmi", model: "Redmi Note 12R", price: "103,635 MMK" },
+    { brand: "Redmi", model: "Redmi Note 12 (China)", price: "133,245 MMK" },
+    { brand: "Redmi", model: "Redmi Note 11 Pro", price: "185,063 MMK" },
+    { brand: "Redmi", model: "Redmi Note 11T Pro", price: "185,063 MMK" },
+    { brand: "Redmi", model: "Redmi Note 11 5G (China)", price: "118,440 MMK" },
+    { brand: "Redmi", model: "Redmi Note 11R", price: "114,739 MMK" },
+    { brand: "Redmi", model: "Redmi Note 10 5G", price: "148,050 MMK" },
+    { brand: "Redmi", model: "Redmi Note 10 Pro 5G", price: "229,478 MMK" },
+    { brand: "Redmi", model: "Redmi Note 9 Pro", price: "185,063 MMK" },
+    { brand: "Redmi", model: "Redmi Note 9 5G", price: "148,050 MMK" },
+    { brand: "Redmi", model: "Redmi Note 9 4G", price: "111,038 MMK" },
+    { brand: "Redmi", model: "Redmi Note 8 Pro", price: "155,453 MMK" },
+    { brand: "Redmi", model: "Redmi Note 8", price: "111,038 MMK" },
+    { brand: "Redmi", model: "Redmi Note 7 Pro", price: "148,050 MMK" },
+    { brand: "Redmi", model: "Redmi 10X 5G", price: "166,556 MMK" },
+    { brand: "Redmi", model: "Redmi 10X 4G", price: "118,440 MMK" },
+    { brand: "Redmi", model: "Redmi 15R", price: "122,141 MMK" },
+    { brand: "Redmi", model: "Redmi 14R", price: "114,739 MMK" },
+    { brand: "Redmi", model: "Redmi 13R", price: "88,830 MMK" },
+    { brand: "Redmi", model: "Redmi 12R", price: "103,635 MMK" },
+    { brand: "Redmi", model: "Redmi 15C", price: "88,090 MMK" },
+    { brand: "Redmi", model: "Redmi 14C (China)", price: "74,025 MMK" },
+    { brand: "Redmi", model: "Redmi 14C (Global)", price: "114,739 MMK" },
+    { brand: "Redmi", model: "Redmi 12C", price: "74,025 MMK" },
+    { brand: "Redmi", model: "Redmi 13C", price: "88,830 MMK" },
+    { brand: "Redmi", model: "Redmi 10A", price: "77,726 MMK" },
+    { brand: "Redmi", model: "Redmi 9A", price: "66,623 MMK" },
+    { brand: "Redmi", model: "Redmi 7A", price: "62,921 MMK" },
+    { brand: "Redmi", model: "Redmi 6A", price: "66,623 MMK" },
+    { brand: "Redmi", model: "Redmi 9", price: "103,635 MMK" },
+    { brand: "Redmi", model: "Redmi 8", price: "103,635 MMK" },
+    { brand: "Redmi", model: "Redmi 7", price: "85,129 MMK" },
+    { brand: "Redmi", model: "Redmi A5", price: "85,000 MMK" },
+
+    // Honor & Huawei
+    { brand: "Honor & Huawei", model: "Huawei P60", price: "483,663 MMK" },
+    { brand: "Honor & Huawei", model: "Huawei Nova 10 pro", price: "407,138 MMK" },
+    { brand: "Honor & Huawei", model: "Honor X40", price: "154,712 MMK" },
+    { brand: "Honor & Huawei", model: "Honor X60", price: "125,102 MMK" },
+    { brand: "Honor & Huawei", model: "Honor X70", price: "280,555 MMK" },
+    { brand: "Honor & Huawei", model: "Honor Power 2", price: "214,673 MMK" },
+    { brand: "Honor & Huawei", model: "Huawei C3 Tablet", price: "74,025 MMK" }
+  ];
+
+  let selectedBrand = "All";
+  const toggleBtn = document.getElementById("toggleCeirTestBtn");
+  const taxSection = document.getElementById("ceir-tax-section");
+  const taxListEl = document.getElementById("taxList");
+  const searchEl = document.getElementById("modelSearch");
+
+  function renderTaxList() {
+    const q = (searchEl.value || "").trim().toLowerCase();
+    const filtered = ceirModels.filter(item => {
+      const matchBrand = selectedBrand === "All" || item.brand === selectedBrand;
+      const matchText = item.model.toLowerCase().includes(q) || item.brand.toLowerCase().includes(q);
+      return matchBrand && matchText;
+    });
+
+    taxListEl.innerHTML = filtered.map(item => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:12px;background:#f1f5f9;">
+        <div>
+          <div style="font-weight:600;color:#0f172a;">${item.model}</div>
+          <div style="font-size:12px;color:#64748b;">${item.brand}</div>
+        </div>
+        <span style="font-weight:600;color:#1d4ed8;">${item.price}</span>
+      </div>
+    `).join("") || `<div style="color:#64748b;font-size:14px;">မော်ဒယ် မတွေ့ပါ။</div>`;
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    const isOpen = taxSection.style.display === "block";
+    taxSection.style.display = isOpen ? "none" : "block";
+    toggleBtn.textContent = isOpen
+      ? "CEIR အခွန်စျေးကြည့်ရန် (မော်ဒယ်နှင့် ဈေးနှုန်းကြည့်ရန်)"
+      : "CEIR Test စာရင်းပိတ်ရန်";
+    if (!isOpen) renderTaxList();
+  });
+
+  document.querySelectorAll(".brand-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      selectedBrand = btn.dataset.brand;
+      document.querySelectorAll(".brand-btn").forEach(b => {
+        const active = b.dataset.brand === selectedBrand;
+        b.style.background = active ? "#1d4ed8" : "#f8fafc";
+        b.style.color = active ? "#fff" : "#0f172a";
+        b.style.border = active ? "0" : "1px solid #cbd5e1";
+      });
+      renderTaxList();
+    });
+  });
+
+  searchEl.addEventListener("input", renderTaxList);
+</script>
+
+    <a href="https://ceir.gov.mm/" rel="noopener noreferrer" class="btn" style="margin-top: 10px; background: #0f766e; color: #fff; text-align: center;">
   CEIR စစ်ရန် (IMEI Check)
 </a>
 
