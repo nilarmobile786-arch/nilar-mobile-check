@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nilar Mobile Check</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #f3f5fa; color: #1b2230; }
+    header { background: #1d4ed8; color: #fff; padding: 14px 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+    .badge { background: #16a34a; padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+    main { padding: 16px 16px 84px; max-width: 640px; margin: 0 auto; }
+    .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .btn { display: inline-block; width: 100%; box-sizing: border-box; text-align: center; background: #2563eb; color: #fff; text-decoration: none; padding: 12px; border-radius: 8px; font-weight: 700; margin-top: 8px; }
+    .note { font-size: 12px; color: #555; line-height: 1.5; }
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1f2937; color: #fff; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
+    nav button { background: none; border: 0; color: #fff; padding: 12px 6px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <span>NILAR MOBILE</span>
+    <span class="badge">Online</span>
+  </header>
+  <main>
+    <div class="card">
+      <h3>Nilar Mobile Check Portal</h3>
+      <p class="note">ဤစာမျက်နှာသည် နီလာ mobile ၏ shortcut portal ဖြစ်ပြီး တရားဝင် ဌာန app မဟုတ်ပါ။</p>
+      <a class="btn" href="tel:09786777473">ဖုန်းဆက်ရန် (09786777473)</a>
+    </div>
+    <div class="card" id="historyBox">
+      <h4>History</h4>
+      <p class="note" id="historyList">လောလောဆယ် မှတ်တမ်း မရှိသေးပါ။</p>
+    </div>
+    <div class="card" id="contactBox">
+      <h4>Contact</h4>
+      <p class="note">နီလာ mobile  မော်လမြိုင်<br/>ဖုန်း: 09786777473</p>
+    </div>
+  </main>
+  <nav>
+    <button onclick="scrollToTop()">Home</button>
+    <button onclick="addHistory('Home viewed')">History</button>
+    <button onclick="document.getElementById('contactBox').scrollIntoView({behavior:'smooth'})">Contact</button>
+    <button onclick="location.reload()">Refresh</button>
+  </nav>
+  <script>
+    const logs = [];
+    function scrollToTop(){ window.scrollTo({top:0, behavior:'smooth'}); }
+    function addHistory(label){
+      logs.unshift(new Date().toLocaleTimeString() + ' - ' + label);
+      document.getElementById('historyList').innerHTML = logs.slice(0,5).join('<br/>');
+    }
+  </script>
+</body>
+</html>
