@@ -316,9 +316,9 @@
   </main>
 
   <nav>
-    <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">Home</button>
-    <button type="button" onclick="document.getElementById('ceir-test-card').scrollIntoView({behavior:'smooth'})">CEIR Tax</button>
-    <button type="button" onclick="document.getElementById('contact-card').scrollIntoView({behavior:'smooth'})">Contact</button>
+    <button type="button" onclick="if(typeof toggleContactCard==='function')toggleContactCard(false);window.scrollTo({top:0,behavior:'smooth'})">Home</button>
+    <button type="button" onclick="if(typeof toggleContactCard==='function')toggleContactCard(false);document.getElementById('ceir-test-card').scrollIntoView({behavior:'smooth'})">CEIR Tax</button>
+    <button type="button" id="navContactBtn">Contact</button>
     <button type="button" onclick="location.reload()">Refresh</button>
   </nav>
 
@@ -580,6 +580,23 @@
     });
 
     searchEl.addEventListener("input", renderTaxList);
+    const contactCard = document.getElementById("contact-card");
+const contactNavBtn = document.getElementById("navContactBtn");
+
+function toggleContactCard(forceOpen) {
+  if (!contactCard) return;
+  const isHidden = contactCard.style.display === "none" || getComputedStyle(contactCard).display === "none";
+  const shouldShow = typeof forceOpen === "boolean" ? forceOpen : isHidden;
+
+  contactCard.style.display = shouldShow ? "block" : "none";
+  if (shouldShow) {
+    contactCard.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+if (contactNavBtn) {
+  contactNavBtn.addEventListener("click", () => toggleContactCard());
+}
   </script>
 </body>
 </html>
